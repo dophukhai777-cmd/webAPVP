@@ -1,0 +1,563 @@
+/* ==========================================================================
+   PEAKQUEST — Official Brand Theme Override
+   Derived from Brand Guidelines (Drive Folder: File làm báo cáo)
+   Palette (Hệ thống màu-06.png):
+     - Orange (Trail Sign Accent): #FF7E00
+     - Deep Forest Green (Primary): #01362C
+     - Warm Cream / Parchment:      #F4E7D6
+     - Sage Mist Green:             #84C1B0
+     - Black:                       #000000
+     - White:                       #FFFFFF
+   Mood: Bold, rugged outdoor adventure, layered pine forests,
+         organic mountain silhouettes, high-contrast editorial bands.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Core PEAKQUEST tokens */
+  --pq-orange: #FF7E00;
+  --pq-orange-hover: #E66F00;
+  --pq-forest: #01362C;
+  --pq-forest-mid: #054A3D;
+  --pq-forest-deep: #01241D;
+  --pq-cream: #F4E7D6;
+  --pq-sage: #84C1B0;
+  --pq-sage-dark: #4B8D7B;
+  --pq-black: #000000;
+  --pq-white: #FFFFFF;
+
+  /* Map onto existing Webflow variables */
+  --white-100: #FFFFFF;
+  --brand-accent: #FF7E00;
+  --button-clicked: #E66F00;
+  --brand-green: #01362C;
+  --white-40: rgba(244, 231, 214, 0.45);
+  --white-10: rgba(132, 193, 176, 0.16);
+  --white-50: rgba(244, 231, 214, 0.58);
+  --white-60: rgba(244, 231, 214, 0.72);
+  --white-20: rgba(132, 193, 176, 0.28);
+  --icon-grey-40: #84C1B0;
+
+  /* Typography */
+  --pq-font-display: 'Barlow Condensed', 'Inter', system-ui, sans-serif;
+  --pq-font-body: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+/* Global canvas & body typography */
+html, body, .body {
+  background-color: var(--pq-forest) !important;
+  color: var(--pq-white);
+  font-family: var(--pq-font-body);
+}
+
+/* Display Headings — rugged adventure condensation */
+.h1, .h2, .h3, .h4,
+.intro__headline {
+  font-family: var(--pq-font-display) !important;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.h1, .intro__headline {
+  text-shadow: 0 10px 36px rgba(1, 36, 29, 0.65);
+}
+
+.intro__headline {
+  font-size: clamp(4.8rem, 12vw, 10.8rem) !important;
+  line-height: 0.9 !important;
+  letter-spacing: 0.01em !important;
+  color: var(--pq-white) !important;
+  margin-bottom: 1.25rem !important;
+}
+
+@media (max-width: 767px) {
+  .intro__headline {
+    font-size: clamp(3.6rem, 16vw, 5.4rem) !important;
+  }
+}
+
+/* Selection highlight */
+::selection {
+  background-color: var(--pq-orange);
+  color: var(--pq-white);
+}
+
+/* ==========================================================================
+   HEADER & BRAND LOGO
+   ========================================================================== */
+.header {
+  background: linear-gradient(180deg, rgba(1, 54, 44, 0.92) 0%, rgba(1, 54, 44, 0.72) 100%) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(132, 193, 176, 0.22);
+}
+
+.header__dec,
+.header__dec--1,
+.header__dec--2,
+.header__dec--3 {
+  background-color: rgba(132, 193, 176, 0.25) !important;
+}
+
+.header-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pq-logo-img {
+  height: 3.15rem;
+  max-height: 3.15rem;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.pq-logo-img--footer {
+  height: 4.3rem;
+  max-height: 4.3rem;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.header-nav__link {
+  transition: color 0.2s ease;
+}
+
+.header-nav__link:hover,
+.header-nav__link.w--current {
+  color: var(--pq-orange) !important;
+}
+
+.header__accent {
+  background-color: var(--pq-orange) !important;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.header__accent:hover {
+  background-color: var(--pq-orange-hover) !important;
+}
+
+.header__accent .button-sm {
+  color: var(--pq-white) !important;
+  font-weight: 700;
+}
+
+.mobile-menu {
+  background-color: var(--pq-forest-deep) !important;
+  border-top: 1px solid rgba(132, 193, 176, 0.25);
+}
+
+/* ==========================================================================
+   BUTTONS — Brochure-inspired rounded pills + Trail Orange energy
+   ========================================================================== */
+.btn-primary {
+  background-color: var(--pq-orange) !important;
+  color: var(--pq-white) !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--pq-orange) !important;
+  font-weight: 700;
+  transition: background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 6px 20px rgba(255, 126, 0, 0.28);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--pq-orange-hover) !important;
+  border-color: var(--pq-orange-hover) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(255, 126, 0, 0.4);
+}
+
+.btn-primary .color-brand-green,
+.btn-primary .button-sm {
+  color: var(--pq-white) !important;
+}
+
+.btn-primary .btn-icon svg path {
+  fill: var(--pq-white) !important;
+}
+
+.btn-secondary {
+  background-color: transparent !important;
+  color: var(--pq-cream) !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(132, 193, 176, 0.55) !important;
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+  background-color: var(--pq-orange) !important;
+  border-color: var(--pq-orange) !important;
+  color: var(--pq-white) !important;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   HERO / INTRO SECTION — Forest Atmospheric Tint + Mountain Silhouette Edge
+   ========================================================================== */
+.intro {
+  position: relative;
+  background-color: var(--pq-forest-deep) !important;
+  overflow: hidden;
+}
+
+.intro-bg-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(1, 54, 44, 0.58) 0%,
+    rgba(1, 36, 29, 0.72) 60%,
+    rgba(1, 54, 44, 0.94) 100%
+  ) !important;
+}
+
+.intro::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 76px;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: 100% 100%;
+  pointer-events: none;
+  z-index: 4;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0,78 L95,52 L170,74 L265,36 L350,62 L440,28 L545,68 L640,42 L735,72 L840,30 L940,66 L1045,38 L1145,70 L1255,34 L1350,60 L1440,40 L1440,120 L0,120 Z' fill='%234B8D7B' fill-opacity='0.55'/%3E%3Cpath d='M0,92 L120,66 L220,88 L330,54 L430,86 L520,60 L640,94 L760,58 L875,88 L985,62 L1095,90 L1210,56 L1325,84 L1440,64 L1440,120 L0,120 Z' fill='%2384C1B0'/%3E%3C/svg%3E");
+}
+
+.intro__text .body-xxl {
+  color: var(--pq-cream) !important;
+}
+
+/* Subtle adventure badge tagline in hero */
+.pq-tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.95rem;
+  margin-bottom: 1rem;
+  border-radius: 999px;
+  background-color: rgba(1, 54, 44, 0.85);
+  border: 1px solid var(--pq-sage);
+  color: var(--pq-cream);
+  font-family: var(--pq-font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pq-tagline::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--pq-orange);
+}
+
+/* ==========================================================================
+   STATISTIC SECTION — Sage Mist Band (#84C1B0), echoes Brochure & Card Front
+   ========================================================================== */
+.statistic-section {
+  background-color: var(--pq-sage) !important;
+  color: var(--pq-forest) !important;
+  position: relative;
+}
+
+.statistic-section .h2,
+.statistic-section .body-md,
+.statistic-section .body-lg-semibold {
+  color: var(--pq-forest) !important;
+}
+
+.statistic-section .color-white-50 {
+  color: rgba(1, 54, 44, 0.72) !important;
+}
+
+.statistic-section .statistic__border {
+  background-color: rgba(1, 54, 44, 0.22) !important;
+}
+
+.statistic-section .logo-mini {
+  filter: brightness(0) saturate(100%) invert(16%) sepia(36%) saturate(1055%) hue-rotate(124deg) brightness(91%) contrast(99%);
+}
+
+/* ==========================================================================
+   ABOUT SECTION — Warm Cream Band (#F4E7D6), echoes Brochure Page 2
+   ========================================================================== */
+.about-section {
+  background-color: var(--pq-cream) !important;
+  color: var(--pq-forest) !important;
+}
+
+.about-section .h2,
+.about-section .body-md,
+.about-section .body-xl,
+.about-section .body-l {
+  color: var(--pq-forest) !important;
+}
+
+.about-section .h3 {
+  color: var(--pq-orange) !important;
+}
+
+.about-section .color-white-60 {
+  color: rgba(1, 54, 44, 0.72) !important;
+}
+
+.about-section .logo-mini {
+  filter: brightness(0) saturate(100%) invert(16%) sepia(36%) saturate(1055%) hue-rotate(124deg) brightness(91%) contrast(99%);
+}
+
+.about-item__logo {
+  filter: brightness(0) saturate(100%) invert(16%) sepia(36%) saturate(1055%) hue-rotate(124deg) brightness(91%) contrast(99%);
+}
+
+.about__illustration {
+  border-radius: 14px;
+  border: 3px solid var(--pq-forest);
+  box-shadow: 0 18px 40px rgba(1, 54, 44, 0.18);
+}
+
+/* ==========================================================================
+   FEATURED EXPEDITIONS / RETREATS — Deep Forest Green (#01362C)
+   ========================================================================== */
+.featured-section {
+  background-color: var(--pq-forest) !important;
+  color: var(--pq-white) !important;
+  position: relative;
+}
+
+.featured-section .h2,
+.featured-section .h4,
+.featured-section .title-xs {
+  color: var(--pq-cream) !important;
+}
+
+.featured-section .featured-item__cost .body-lg-semibold {
+  color: var(--pq-orange) !important;
+  font-family: var(--pq-font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+.featured__dec {
+  background-color: rgba(132, 193, 176, 0.24) !important;
+}
+
+.featured-item {
+  transition: background-color 0.25s ease;
+}
+
+.featured-item:hover {
+  background-color: rgba(5, 74, 61, 0.45);
+}
+
+.featured-item__illustration {
+  border-radius: 12px;
+  border: 1px solid rgba(132, 193, 176, 0.25);
+  filter: contrast(1.06) saturate(1.08);
+  transition: transform 0.35s ease;
+}
+
+.featured-item:hover .featured-item__illustration {
+  transform: scale(1.02);
+}
+
+/* ==========================================================================
+   COMBINE / STEPS BAND — Deep Pine (#01241D) + Orange Step Numbers
+   ========================================================================== */
+.combine-section,
+.combine {
+  background-color: var(--pq-forest-deep) !important;
+  color: var(--pq-cream) !important;
+}
+
+.combine-step__head .h3 {
+  color: var(--pq-orange) !important;
+}
+
+.combine__dec,
+.combine-step__dec {
+  background-color: rgba(132, 193, 176, 0.2) !important;
+}
+
+.combine__item .color-white-40 {
+  color: var(--pq-orange) !important;
+}
+
+/* ==========================================================================
+   DESTINATION / MAP BAND — Forest Green + Glowing Orange Waypoints
+   ========================================================================== */
+.destination-section,
+.destination {
+  background-color: var(--pq-forest) !important;
+  color: var(--pq-cream) !important;
+}
+
+.destination__dots circle[fill="#FBA13A"],
+.destination__dots circle[fill="#FF7E00"] {
+  fill: var(--pq-orange) !important;
+}
+
+/* ==========================================================================
+   HOW IT WORKS — Warm Cream Band (#F4E7D6) with Forest & Orange Contrast
+   ========================================================================== */
+.how-works-section {
+  background-color: var(--pq-cream) !important;
+  color: var(--pq-forest) !important;
+}
+
+.how-works-section .h2,
+.how-works-section .body-md {
+  color: var(--pq-forest) !important;
+}
+
+.how-works-section .color-white-60,
+.how-works-section .color-white-50 {
+  color: rgba(1, 54, 44, 0.72) !important;
+}
+
+.how-works-item {
+  background-color: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(1, 54, 44, 0.16) !important;
+  border-radius: 12px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.how-works-item:hover {
+  border-color: var(--pq-orange) !important;
+  transform: translateY(-3px);
+}
+
+.how-works-item__count {
+  color: var(--pq-orange) !important;
+  font-family: var(--pq-font-display);
+  font-weight: 800;
+}
+
+.how-works-item__icon {
+  filter: brightness(0) saturate(100%) invert(16%) sepia(36%) saturate(1055%) hue-rotate(124deg) brightness(91%) contrast(99%);
+}
+
+/* ==========================================================================
+   GUIDES / COACHES & PRACTITIONERS — Deep Forest Green
+   ========================================================================== */
+.practitioners-section,
+.practitioners,
+.coaches-section {
+  background-color: var(--pq-forest) !important;
+  color: var(--pq-cream) !important;
+}
+
+.practitioners__dec {
+  background-color: rgba(132, 193, 176, 0.22) !important;
+}
+
+.coaches-person-info {
+  background-color: rgba(1, 36, 29, 0.94) !important;
+  border: 1px solid rgba(132, 193, 176, 0.25);
+}
+
+.coaches-person__photo,
+.practitioners-person__photo {
+  filter: contrast(1.04) saturate(1.06);
+}
+
+/* ==========================================================================
+   CONTACTS / SUBPAGES (Retreats, Legal, Coaches)
+   ========================================================================== */
+.page-padding,
+.contact-us,
+.policy-section,
+.retreat-section {
+  background-color: var(--pq-forest) !important;
+  color: var(--pq-cream) !important;
+}
+
+.contact-us__dec {
+  background-color: rgba(132, 193, 176, 0.22) !important;
+}
+
+.inp-group__input,
+.inp-group__textarea {
+  background-color: rgba(1, 36, 29, 0.72) !important;
+  border-color: rgba(132, 193, 176, 0.35) !important;
+  color: var(--pq-white) !important;
+  border-radius: 8px;
+}
+
+.inp-group__input:focus,
+.inp-group__textarea:focus {
+  border-color: var(--pq-orange) !important;
+  outline: none;
+}
+
+.inp-group__input::placeholder,
+.inp-group__textarea::placeholder {
+  color: rgba(244, 231, 214, 0.45) !important;
+}
+
+/* ==========================================================================
+   FOOTER — Layered Mountain Horizon Silhouette + Deep Forest Base
+   ========================================================================== */
+.footer {
+  background-color: var(--pq-forest-deep) !important;
+  color: var(--pq-cream) !important;
+  position: relative;
+  border-top: 2px solid var(--pq-sage-dark);
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -54px;
+  height: 56px;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: 100% 100%;
+  pointer-events: none;
+  z-index: 2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0,65 L110,38 L220,62 L340,26 L460,58 L585,22 L700,56 L820,30 L940,60 L1065,24 L1190,54 L1315,28 L1440,56 L1440,100 L0,100 Z' fill='%23054A3D' fill-opacity='0.65'/%3E%3Cpath d='M0,78 L140,48 L270,74 L410,44 L540,76 L670,42 L800,72 L930,46 L1060,76 L1195,40 L1325,70 L1440,48 L1440,100 L0,100 Z' fill='%2301241D'/%3E%3C/svg%3E");
+}
+
+.footer__layer {
+  background: linear-gradient(180deg, rgba(1, 54, 44, 0.55) 0%, rgba(1, 36, 29, 0.96) 100%) !important;
+}
+
+.footer-top__link a:hover,
+.footer-top__contact a:hover,
+.footer-bottom__link a:hover {
+  color: var(--pq-orange) !important;
+}
+
+.footer-top__link .color-white-40 {
+  color: var(--pq-orange) !important;
+}
+
+.footer-bottom__dec,
+.footer__copy-dec {
+  background-color: rgba(132, 193, 176, 0.24) !important;
+}
+
+/* Cookie banner */
+.cookie {
+  background-color: var(--pq-forest-deep) !important;
+  border: 1px solid rgba(132, 193, 176, 0.35) !important;
+  border-radius: 14px;
+}
+
+/* Adventure image crispness across tour pages */
+.retreat-hero__photo,
+.gallery__photo,
+.location__photo {
+  filter: contrast(1.06) saturate(1.08);
+  border-radius: 10px;
+}
